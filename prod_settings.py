@@ -22,6 +22,9 @@ TEAPOT = False
 STATIC_ROOT = '/var/lib/oi-bus/static'
 MEDIA_ROOT = '/var/lib/oi-bus/files'
 
+# added to supress warnings
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+
 # to disable printing, uncomment and change to False
 # PRINTOUTS_ENABLED = True
 

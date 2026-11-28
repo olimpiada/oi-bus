@@ -14,23 +14,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
 from django.conf import settings
-from django.conf.urls import url
+from django.urls import re_path
 from django.contrib import admin
 from oi_seattracker import views as seattracker
 from oi_ghostwriter import views as ghostwriter
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
+    re_path(r'^admin/', admin.site.urls),
 
-    url(r'^$', seattracker.dashboard, name='dashboard'),
-    url(r'^register$', seattracker.register, name='register'),
-    url(r'^assign$', seattracker.assign, name='assign'),
-    url(r'^healthcheck$', seattracker.healthcheck, name='healthcheck'),
-    url(r'^ipauthsync/list$', seattracker.ipauthsync_list, name='ipauthsync_list'),
+    re_path(r'^$', seattracker.dashboard, name='dashboard'),
+    re_path(r'^register$', seattracker.register, name='register'),
+    re_path(r'^assign$', seattracker.assign, name='assign'),
+    re_path(r'^healthcheck$', seattracker.healthcheck, name='healthcheck'),
+    re_path(r'^ipauthsync/list$', seattracker.ipauthsync_list, name='ipauthsync_list'),
 
-    url(r'^print$', ghostwriter.print, name='print'),
-    url(r'^backups$', ghostwriter.backups, name='backups'),
-    url(r'^backups/(?P<ident>\d+)$', ghostwriter.download_backup, name='download_backup'),
+    re_path(r'^print$', ghostwriter.print, name='print'),
+    re_path(r'^backups$', ghostwriter.backups, name='backups'),
+    re_path(r'^backups/(?P<ident>\d+)$', ghostwriter.download_backup, name='download_backup'),
 ]
 
 if settings.TEAPOT:

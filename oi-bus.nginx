@@ -1,5 +1,32 @@
 server {
+  listen 80;
   server_name wydruki printouts backupy backups kopiezapasowe oireg;
+
+  # possible redirect to https
+  # if used comment next 3 location blocks
+  # return 301 https://$host$request_uri;
+
+  location / {
+    uwsgi_pass unix:///run/oi-bus/socket;
+    include uwsgi_params;
+  }
+
+  location /netboot/ {
+    alias /opt/netboot/http/;
+  }
+
+  location /static/ {
+    alias /var/lib/oi-bus/static/;
+  }
+}
+
+server {
+  listen 443 ssl;
+  server_name wydruki printouts backupy backups kopiezapasowe oireg;
+
+  ssl_certificate     /etc/ssl/certs/server.crt;
+  ssl_certificate_key /etc/ssl/private/server.key;
+  ssl_protocols       TLSv1.2 TLSv1.3;
 
   location / {
     uwsgi_pass unix:///run/oi-bus/socket;

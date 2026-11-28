@@ -49,3 +49,25 @@ and run it again.
 When everything is done, you will find in the directory that `oi-bus` directory
 resides in (`big-mood` from the example above, as opposed to `oi-bus` itself) a
 `.deb` package for oi-bus.
+
+
+HTTPS support
+-------------
+
+After installing oi-bus you should generate correct ssl key and certificate.
+To create CA (whose certificate should be imported into participants'
+workstations) and the necesary key and certificate for the server you can
+use the following commands:
+```bash
+openssl genrsa -aes256 -out ca.key 4096
+openssl req -new -x509 -sha256 -days 365 -key ca.key -out ca.crt
+openssl genrsa -out server.key 4096
+openssl req -new -sha256 -subj "/CN=OI BUS" -key server.key -out server.csr
+cat > extfile.cnf <<'EOF'
+subjectAltName=DNS:wydruki,DNS:printouts,DNS:backupy,DNS:backups,DNS:kopiezapasowe,DNS:oireg
+extendedKeyUsage = serverAuth
+EOF
+openssl x509 -req -sha256 -days 365 -in server.csr -CA ca.crt -CAkey ca.key -out server.crt -extfile extfile.cnf -CAcreateserial
+```
+
+After generating place server files in `/etc/ssl/{certs,private}` as defined in `oi-bus-nginx`.
